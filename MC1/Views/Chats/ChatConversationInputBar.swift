@@ -56,6 +56,9 @@ struct ChatConversationInputBar: View {
         leading: { ChatShareMenu(onInsert: insertShared, onPaint: openPainter) },
         onSend: send
       )
+      #if ISRA
+      .israEffectiveScope(channel) // isra: scope this message will really use
+      #endif
     }
   }
 
