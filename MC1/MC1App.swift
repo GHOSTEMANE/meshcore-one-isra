@@ -127,6 +127,10 @@ struct MC1App: App {
             Self.configureTipsIfNeeded()
           }
 
+          #if ISRA
+            IsraTools.start(appState: appState) // isra: tools (MC1/Isra/Tools/IsraTools.swift)
+          #endif
+
           #if DEBUG
             if ProcessInfo.processInfo.isScreenshotMode {
               await setupScreenshotMode()

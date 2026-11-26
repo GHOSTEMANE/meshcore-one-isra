@@ -26,6 +26,7 @@ extension RemoteNodeService {
       let firstTimeout = error
       logger.info("\(operationName): direct-path timeout; probing via flood fallback")
       do {
+        try await IsraWriteTrigger.$current.withValue(IsraWriteTrigger.pathRecovery) { // isra: journal trigger
         try await owner.attemptFloodFallback(
           radioID: radioID,
           publicKey: publicKey,
@@ -42,6 +43,7 @@ extension RemoteNodeService {
             )
           }
         }
+        } // isra
       } catch is CancellationError {
         throw CancellationError()
       } catch {
