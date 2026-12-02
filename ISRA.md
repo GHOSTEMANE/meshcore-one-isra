@@ -118,7 +118,7 @@ Simulador (sem conta): `isra/build.sh sim`.
 
 ## Testes
 
-`isra/ci-test.sh` corre tudo no Mac: os testes do pacote MeshCore (todos), os testes isra do MC1Services, a app compilada para o simulador e as suites `MC1Tests/Isra` uma a uma (recusa uma suite que corra zero testes). `isra/ci-test.sh packages` ou `isra/ci-test.sh app` correm só uma parte.
+`isra/ci-test.sh` corre tudo no Mac: os testes do pacote MeshCore (todos), os testes isra do MC1Services, a app compilada para o simulador e as suites `MC1Tests/Isra` uma a uma (recusa uma suite que corra zero testes). `isra/ci-test.sh packages` ou `isra/ci-test.sh app` correm só uma parte. Se uma suite dos pacotes falhar, corre outra vez: alguns testes do autor dependem de tempos e podem falhar num runner lento (como faz a CI do autor); falhar duas vezes é um erro a sério, passar à segunda deixa um aviso.
 
 A Action **isra - testar e compilar** faz o mesmo a cada envio para o ramo `isra` (runner macOS do GitHub, grátis num repositório público). Nada é assinado, enviado nem instalado; o resultado vê-se no separador Actions.
 

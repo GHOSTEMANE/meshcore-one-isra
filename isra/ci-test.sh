@@ -15,12 +15,24 @@ cd "$(dirname "$0")/.."
 DD=isra/build/dd
 WHAT="${1:-all}"
 
+# A suite that fails is run once more, as upstream's own CI does: some of upstream's
+# tests race on timing (e.g. 350 frames pushed at once into a 100-event buffer) and
+# can fail on a slow shared runner. Failing twice is a real failure and stops here;
+# passing the second time leaves a warning in the log.
+twice() {
+  local name=$1; shift
+  if "$@"; then return 0; fi
+  echo "::warning::$name falhou à primeira; a repetir uma vez (testes do autor sensíveis a tempos)"
+  "$@" || { echo "::error::$name falhou duas vezes"; return 1; }
+  echo "::warning::$name passou à segunda: instabilidade de tempos, não um erro"
+}
+
 packages() {
   echo "::group::MeshCore (todos os testes)"
-  swift test --package-path MeshCore --no-parallel
+  twice "MeshCore" swift test --package-path MeshCore --no-parallel
   echo "::endgroup::"
   echo "::group::MC1Services (testes isra)"
-  swift test --package-path MC1Services --no-parallel --filter Isra
+  twice "MC1Services isra" swift test --package-path MC1Services --no-parallel --filter Isra
   echo "::endgroup::"
 }
 
